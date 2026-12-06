@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>PDF to Audiobook | AI Speech Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>PDF &rarr; Audiobook</span>
+      </div>
+      <div class="topbar-actions">
+        {% if remaining_quota is not none %}
+          <span class="quota-badge" id="quota-badge">
+            Remaining Quota: <strong>{{ "{:,}".format(remaining_quota) }}</strong> chars
+          </span>
+        {% endif %}
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          Dark Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Powered by {{ provider_name }} &bull; Built with Python &amp; Flask</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
